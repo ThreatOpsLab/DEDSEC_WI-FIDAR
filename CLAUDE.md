@@ -19,7 +19,7 @@ DEDSEC_WI-FIDAR/
 └── dedsec_wi-fidar      # Main executable (compiled binary, ~4.8MB ELF)
 ```
 
-> **Note**: This repository ships only the compiled binary. There is no Python source code checked in. The binary is a self-contained executable, likely packaged via PyInstaller or a similar tool, embedding the Python runtime and all dependencies.
+> **Note**: This repository ships only the compiled binary. There is no Python source code checked in. The binary is a self-contained executable compiled from Python using **Nuitka** (Python-to-C compiler), built with GCC 14.2.0-19 (Debian), embedding the Python runtime and all dependencies.
 
 ---
 
@@ -35,6 +35,8 @@ The tool is built on Python and relies on the following libraries (installed as 
 | `matplotlib` | Signal/distance data visualization           |
 | `pyudev`     | Linux device enumeration (network interfaces)|
 | `psutil`     | System and process utilities                 |
+
+**Compilation**: Python source compiled to C/ELF via [Nuitka](https://nuitka.net/), then compiled with GCC 14.2.0-19 (Debian). The binary is statically linked x86-64 ELF.
 
 **Platform**: Linux only (requires raw socket access for Wi-Fi scanning)
 
